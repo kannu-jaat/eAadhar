@@ -26,19 +26,20 @@ export const DEFAULT_CROP: CropRegion = {
   rightEnd: 93.3,
 };
 
-/** Single-card crop defaults — used for PAN and Jan Aadhaar (one card per page). */
-export const DEFAULT_SINGLE_CROP: CropRegion = {
-  top: 4,
-  bottom: 96,
-  leftStart: 4,
-  leftEnd: 96,
-  rightStart: 0,
-  rightEnd: 0,
+/** PAN (UTIITSL e-PAN) — cards live at the bottom of page 1, side by side after the "Cut" line. */
+export const DEFAULT_PAN_CROP: CropRegion = {
+  top: 76.5,
+  bottom: 97.5,
+  leftStart: 4.5,
+  leftEnd: 49.5,
+  rightStart: 50.5,
+  rightEnd: 96,
 };
 
 export function defaultCropFor(docType: DocType): CropRegion {
-  return docType === 'aadhaar' ? DEFAULT_CROP : DEFAULT_SINGLE_CROP;
+  return docType === 'pan' ? DEFAULT_PAN_CROP : DEFAULT_CROP;
 }
+
 
 export interface ProcessingResult {
   docType: DocType;
@@ -257,17 +258,17 @@ export async function processAadhaarPdf(
   }
 }
 
-/** Single-card processor (PAN, Jan Aadhaar). Crops one card region from page 1. */
-export async function processSingleCardPdf(
+/** PAN processor — UTIITSL e-PAN has front+back cards on page 1 (bottom row). */
+export async function processPanPdf(
   pdf: pdfjsLib.PDFDocumentProxy,
-  docType: DocType,
-  crop: CropRegion = DEFAULT_SINGLE_CROP,
+  crop: CropRegion = DEFAULT_PAN_CROP,
   roundedCorners: boolean = false
 ): Promise<ProcessingResult> {
   const canvas = await renderPageToCanvas(pdf, 1);
   return {
-    docType,
+    docType: 'pan',
     frontImage: cropFromCanvas(canvas, 'front', crop, roundedCorners),
+    backImage: cropFromCanvas(canvas, 'back', crop, roundedCorners),
     fullPageCanvas: canvas,
   };
 }
@@ -279,11 +280,12 @@ export async function processPdf(
   crop?: CropRegion,
   roundedCorners: boolean = false
 ): Promise<ProcessingResult> {
-  if (docType === 'aadhaar') {
-    return processAadhaarPdf(pdf, crop ?? DEFAULT_CROP, roundedCorners);
+  if (docType === 'pan') {
+    return processPanPdf(pdf, crop ?? DEFAULT_PAN_CROP, roundedCorners);
   }
-  return processSingleCardPdf(pdf, docType, crop ?? DEFAULT_SINGLE_CROP, roundedCorners);
+  return processAadhaarPdf(pdf, crop ?? DEFAULT_CROP, roundedCorners);
 }
+
 
 function drawRoundedRect(pdf: jsPDF, x: number, y: number, w: number, h: number, r: number) {
   pdf.lines(
