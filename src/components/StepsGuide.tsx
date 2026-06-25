@@ -1,7 +1,7 @@
 import { Upload, KeyRound, Eye, Download } from 'lucide-react';
 
 const steps = [
-  { icon: Upload, title: 'Upload', desc: 'Aadhaar, PAN, Voter, DL, RC…' },
+  { icon: Upload, title: 'Upload', desc: 'Aadhaar or PAN PDF' },
   { icon: KeyRound, title: 'Unlock', desc: 'Enter password if asked' },
   { icon: Eye, title: 'Preview', desc: 'Auto-cropped on A4' },
   { icon: Download, title: 'Print', desc: 'Download or print' },
