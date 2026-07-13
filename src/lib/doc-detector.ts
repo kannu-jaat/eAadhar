@@ -1,6 +1,6 @@
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 
-export type DocType = 'aadhaar' | 'pan';
+export type DocType = 'aadhaar' | 'pan' | 'janaadhaar';
 
 export const DOC_META: Record<DocType, { label: string; passwordHint: string }> = {
   aadhaar: {
@@ -10,6 +10,10 @@ export const DOC_META: Record<DocType, { label: string; passwordHint: string }> 
   pan: {
     label: 'e-PAN',
     passwordHint: 'Your Date of Birth in DDMMYYYY format. Example: 15081995',
+  },
+  janaadhaar: {
+    label: 'Jan Aadhaar',
+    passwordHint: 'First 4 letters of head-of-family name in CAPS + DOB year (YYYY). Example: KAST1960',
   },
 };
 
