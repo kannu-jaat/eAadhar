@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Shield, Fingerprint, CreditCard, IdCard, ArrowRight, Layers } from 'lucide-react';
+import { Shield, Fingerprint, CreditCard, IdCard, ArrowRight, Layers, Users } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { InstallButton } from '@/components/InstallButton';
 import { StepsGuide } from '@/components/StepsGuide';
@@ -20,6 +20,14 @@ const TOOLS = [
     desc: 'Crop the print-ready PAN card from your UTIITSL e-PAN PDF.',
     hint: 'Password: Date of Birth in DDMMYYYY',
     gradient: 'from-accent/15 to-primary/10',
+  },
+  {
+    to: '/jan-aadhaar',
+    icon: Users,
+    title: 'Jan Aadhaar Cropper',
+    desc: 'Crop the front & back cards from your Rajasthan Jan Aadhaar PDF.',
+    hint: 'Password: 4 letters of head-of-family name (CAPS) + birth year',
+    gradient: 'from-primary/15 to-accent/10',
   },
 ];
 
