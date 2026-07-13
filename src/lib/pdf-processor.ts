@@ -37,8 +37,20 @@ export const DEFAULT_PAN_CROP: CropRegion = {
 };
 
 export function defaultCropFor(docType: DocType): CropRegion {
-  return docType === 'pan' ? DEFAULT_PAN_CROP : DEFAULT_CROP;
+  if (docType === 'pan') return DEFAULT_PAN_CROP;
+  if (docType === 'janaadhaar') return DEFAULT_JAN_AADHAAR_CROP;
+  return DEFAULT_CROP;
 }
+
+/** Jan Aadhaar (Rajasthan) — two small cards on the bottom half of page 1, after the scissor line. */
+export const DEFAULT_JAN_AADHAAR_CROP: CropRegion = {
+  top: 52.8,
+  bottom: 75.0,
+  leftStart: 5.8,
+  leftEnd: 50.2,
+  rightStart: 51.7,
+  rightEnd: 95.5,
+};
 
 
 export interface ProcessingResult {
