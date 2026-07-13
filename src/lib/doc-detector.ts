@@ -32,6 +32,14 @@ async function detectFromContent(pdf: PDFDocumentProxy): Promise<DocType | null>
     const text = tc.items.map((it: any) => it.str ?? '').join(' ').toLowerCase();
 
     if (
+      text.includes('jan-aadhaar') ||
+      text.includes('jan aadhaar') ||
+      text.includes('janaadhaar') ||
+      text.includes('जन-आधार') ||
+      text.includes('janaadhaar.rajasthan')
+    ) return 'janaadhaar';
+
+    if (
       text.includes('income tax') ||
       text.includes('permanent account') ||
       text.includes('e-pan') ||
