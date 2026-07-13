@@ -19,6 +19,7 @@ export const DOC_META: Record<DocType, { label: string; passwordHint: string }> 
 
 function detectFromFilename(name: string): DocType | null {
   const n = name.toLowerCase();
+  if (/jan[\s_-]?aadha?ar|janadhaar|rajasthan/.test(n)) return 'janaadhaar';
   if (/\b(pan|epan|e-pan)\b/.test(n) || /income[\s_-]?tax|utiitsl|nsdl/.test(n)) return 'pan';
   if (/aadhaar|aadhar|uidai/.test(n)) return 'aadhaar';
   return null;
