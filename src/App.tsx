@@ -20,6 +20,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/aadhaar" element={<CropTool docType="aadhaar" />} />
           <Route path="/pan" element={<CropTool docType="pan" />} />
+          <Route path="/jan-aadhaar" element={<CropTool docType="janaadhaar" />} />
           <Route path="/batch" element={<Batch />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
