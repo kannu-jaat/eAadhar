@@ -37,8 +37,20 @@ export const DEFAULT_PAN_CROP: CropRegion = {
 };
 
 export function defaultCropFor(docType: DocType): CropRegion {
-  return docType === 'pan' ? DEFAULT_PAN_CROP : DEFAULT_CROP;
+  if (docType === 'pan') return DEFAULT_PAN_CROP;
+  if (docType === 'janaadhaar') return DEFAULT_JAN_AADHAAR_CROP;
+  return DEFAULT_CROP;
 }
+
+/** Jan Aadhaar (Rajasthan) — two small cards on the bottom half of page 1, after the scissor line. */
+export const DEFAULT_JAN_AADHAAR_CROP: CropRegion = {
+  top: 52.8,
+  bottom: 75.0,
+  leftStart: 5.8,
+  leftEnd: 50.2,
+  rightStart: 51.7,
+  rightEnd: 95.5,
+};
 
 
 export interface ProcessingResult {
@@ -273,6 +285,21 @@ export async function processPanPdf(
   };
 }
 
+/** Jan Aadhaar (Rajasthan) — cards are on the bottom half of page 1. */
+export async function processJanAadhaarPdf(
+  pdf: pdfjsLib.PDFDocumentProxy,
+  crop: CropRegion = DEFAULT_JAN_AADHAAR_CROP,
+  roundedCorners: boolean = false
+): Promise<ProcessingResult> {
+  const canvas = await renderPageToCanvas(pdf, 1);
+  return {
+    docType: 'janaadhaar',
+    frontImage: cropFromCanvas(canvas, 'front', crop, roundedCorners),
+    backImage: cropFromCanvas(canvas, 'back', crop, roundedCorners),
+    fullPageCanvas: canvas,
+  };
+}
+
 /** Dispatcher — pick the right processor based on detected doc type. */
 export async function processPdf(
   pdf: pdfjsLib.PDFDocumentProxy,
@@ -282,6 +309,9 @@ export async function processPdf(
 ): Promise<ProcessingResult> {
   if (docType === 'pan') {
     return processPanPdf(pdf, crop ?? DEFAULT_PAN_CROP, roundedCorners);
+  }
+  if (docType === 'janaadhaar') {
+    return processJanAadhaarPdf(pdf, crop ?? DEFAULT_JAN_AADHAAR_CROP, roundedCorners);
   }
   return processAadhaarPdf(pdf, crop ?? DEFAULT_CROP, roundedCorners);
 }
