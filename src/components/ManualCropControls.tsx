@@ -105,8 +105,8 @@ export function ManualCropControls({
           <label className="text-xs font-medium text-muted-foreground">Top Edge (%)</label>
           <Slider
             value={[crop.top]}
-            min={50}
-            max={90}
+            min={5}
+            max={95}
             step={0.1}
             onValueChange={(v) => handleSlider('top', v)}
           />
@@ -117,7 +117,7 @@ export function ManualCropControls({
           <label className="text-xs font-medium text-muted-foreground">Bottom Edge (%)</label>
           <Slider
             value={[crop.bottom]}
-            min={80}
+            min={5}
             max={100}
             step={0.1}
             onValueChange={(v) => handleSlider('bottom', v)}
@@ -129,8 +129,8 @@ export function ManualCropControls({
           <label className="text-xs font-medium text-muted-foreground">Left Margin (%)</label>
           <Slider
             value={[crop.leftStart]}
-            min={0}
-            max={10}
+            min={5}
+            max={95}
             step={0.1}
             onValueChange={(v) => handleSlider('leftStart', v)}
           />
@@ -141,7 +141,7 @@ export function ManualCropControls({
           <label className="text-xs font-medium text-muted-foreground">Right Margin (%)</label>
           <Slider
             value={[crop.rightEnd]}
-            min={90}
+            min={5}
             max={100}
             step={0.1}
             onValueChange={(v) => handleSlider('rightEnd', v)}
